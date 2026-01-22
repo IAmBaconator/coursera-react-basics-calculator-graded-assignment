@@ -1,6 +1,8 @@
 import { useState, useRef } from 'react';
 import './App.css';
 
+import Alert from './Alert';
+
 function App() {
   const inputRef = useRef(null);
   const resultRef = useRef(null);
@@ -28,11 +30,11 @@ function App() {
 
   function resetInput(e) {
     e.preventDefault();
-    inputRef.current.reset();
+    e.inputRef.current.value.resetInput();
   };
 
   function resetResult(e) {
-    setResult((result) => 0);
+    
   };
 
   return (
@@ -45,12 +47,14 @@ function App() {
           {/* Value of the current total */}
           {result}
         </p>
+
         <input
           pattern='[0-9]'
           ref={inputRef}
           type='number'
           placeholder='Type a Number'
         />
+      {/* {<Alert alert={alert} />} */}
         <button onClick={plus}>add</button>
         <button onClick={minus}>subtract</button>
         <button onClick={times}>multiply</button>

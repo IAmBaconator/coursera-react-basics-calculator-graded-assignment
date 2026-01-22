@@ -1,4 +1,4 @@
-/* React Basics CSS */
+/* React Basics Provided CSS */
 
 * {
     font-family: sans-serif;
@@ -24,8 +24,21 @@ button:nth-last-child(1) {
   color: white;
 }
 
-/* React App CSS */
+/* My Custom CSS */
 
+alert {
+  border: 1px solid tomato;
+  color: tomato;
+}
+alert.alert {
+  display: block;
+}
+
+alert.hidden {
+  display: none;
+}
+
+/* React App CSS */
 
 .App {
   text-align: center;
