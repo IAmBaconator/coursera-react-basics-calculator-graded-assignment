@@ -30,11 +30,11 @@ function App() {
 
   function resetInput(e) {
     e.preventDefault();
-    e.inputRef.current.value.resetInput();
+    inputRef.current.value = null;
   };
 
   function resetResult(e) {
-    
+    resultRef.current.innerText = '';
   };
 
   return (
@@ -43,24 +43,29 @@ function App() {
         <h1>Simplest Working Calculator</h1>
       </header>
       <form>
-        <p ref={resetResult}>
+        <p ref={resultRef}>
           {/* Value of the current total */}
           {result}
         </p>
 
-        <input
-          pattern='[0-9]'
-          ref={inputRef}
-          type='number'
-          placeholder='Type a Number'
-        />
-      {/* {<Alert alert={alert} />} */}
-        <button onClick={plus}>add</button>
-        <button onClick={minus}>subtract</button>
-        <button onClick={times}>multiply</button>
-        <button onClick={divide}>divide</button>
-        <button onClick={resetInput}>reset input</button>
-        <button onClick={resetResult}>reset result</button>
+        <div>
+          <input
+            pattern='[0-9]'
+            ref={inputRef}
+            type='number'
+            placeholder='Type a Number'
+          />
+        </div>
+
+        {/* {<div><Alert alert={alert} /></div>} */}
+        <div>
+          <button onClick={plus}>add</button>
+          <button onClick={minus}>subtract</button>
+          <button onClick={times}>multiply</button>
+          <button onClick={divide}>divide</button>
+          <button onClick={resetInput}>reset input</button>
+          <button onClick={resetResult}>reset result</button>
+        </div>
       </form>
     </div>
   );
