@@ -34,7 +34,8 @@ function App() {
   };
 
   function resetResult(e) {
-    resultRef.current.innerText = '';
+    e.preventDefault();
+    resultRef.current.innerText = 0;
   };
 
   return (
@@ -51,6 +52,7 @@ function App() {
         <div>
           <input
             pattern='[0-9]'
+            min='0'
             ref={inputRef}
             type='number'
             placeholder='Type a Number'
