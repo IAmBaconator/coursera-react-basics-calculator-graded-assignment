@@ -10,7 +10,7 @@ button {
   border-radius: 5px;
 }
 input {
-  display: block;
+  display: inline-block;
   margin-bottom: 20px;
 }
 button {
