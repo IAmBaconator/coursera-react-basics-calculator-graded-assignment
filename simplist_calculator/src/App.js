@@ -27,7 +27,8 @@ function App() {
   };
 
   function resetInput(e) {
-    inputRef.current.value = '';
+    e.preventDefault();
+    inputRef.current.reset();
   };
 
   function resetResult(e) {
@@ -42,7 +43,7 @@ function App() {
       <form>
         <p ref={resetResult}>
           {/* Value of the current total */}
-
+          {result}
         </p>
         <input
           pattern='[0-9]'
@@ -54,6 +55,8 @@ function App() {
         <button onClick={minus}>subtract</button>
         <button onClick={times}>multiply</button>
         <button onClick={divide}>divide</button>
+        <button onClick={resetInput}>reset input</button>
+        <button onClick={resetResult}>reset result</button>
       </form>
     </div>
   );
