@@ -26,16 +26,14 @@ button:nth-last-child(1) {
 
 /* My Custom CSS */
 
-alert {
+.alert {
+  display: inline-block;
   border: 1px solid tomato;
   width: fit-content;
   color: tomato;
 }
-alert.alert {
-  display: inline-block;
-}
 
-alert.hidden {
+.hidden {
   display: none;
 }
 

@@ -4,27 +4,33 @@ import './App.css';
 import Alert from './Alert';
 
 function App() {
+
   const inputRef = useRef(null);
   const resultRef = useRef(null);
   const [result, setResult] = useState(0);
+  const [alert, setAlert] = useState(false);
 
   function plus(e) {
     e.preventDefault();
+    nullValidate();
     setResult((result) => result + Number(inputRef.current.value));
   };
 
   function minus(e) {
     e.preventDefault();
+    nullValidate();
     setResult((result) => result - Number(inputRef.current.value));
   };
 
   function times(e) {
     e.preventDefault();
+    nullValidate();
     setResult((result) => result * Number(inputRef.current.value));
   };
 
   function divide(e) {
     e.preventDefault();
+    nullValidate();
     setResult((result) => result / Number(inputRef.current.value));
   };
 
@@ -38,6 +44,14 @@ function App() {
     resultRef.current.innerText = 0;
   };
 
+  function nullValidate () {
+    if (inputRef.current.value === '') {
+      setAlert(true);
+    } else {
+      setAlert(false);
+    }
+  }
+
   return (
     <div className="App">
       <header className="App-header">
@@ -48,7 +62,9 @@ function App() {
           {/* Value of the current total */}
           {result}
         </p>
-
+        <div>
+          <Alert alert={alert} />
+        </div>
         <div>
           <input
             pattern='[0-9]'
@@ -58,8 +74,6 @@ function App() {
             placeholder='Type a Number'
           />
         </div>
-
-        {/* {<div><Alert alert={alert} /></div>} */}
         <div>
           <button onClick={plus}>add</button>
           <button onClick={minus}>subtract</button>
