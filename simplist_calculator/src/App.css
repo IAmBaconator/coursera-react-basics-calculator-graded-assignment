@@ -28,10 +28,11 @@ button:nth-last-child(1) {
 
 alert {
   border: 1px solid tomato;
+  width: fit-content;
   color: tomato;
 }
 alert.alert {
-  display: block;
+  display: inline-block;
 }
 
 alert.hidden {
